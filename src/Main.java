@@ -1,6 +1,8 @@
 import Point.Line;
 import Point.MyArray;
 import Point.Point;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
@@ -19,8 +21,8 @@ public class Main {
             System.out.println("Ошибка! Введите целое число!");
             System.out.print("Введите цифру: ");
          }
-      }
-   }
+       }
+    }
 
    int readInt() {
       while(true) {
@@ -33,7 +35,7 @@ public class Main {
          System.out.println("Ошибка! Это не число.");
          this.scanner.nextLine();
       }
-   }
+    }
 
    int readIntInRange(int min, int max) {
       while(true) {
@@ -49,6 +51,9 @@ public class Main {
         int compare(T o);
     } 
 
+// =================== Меню и методы задач ===================
+
+    // метод читает корректное (>0) число этажей и создаёт Home1 
     Home1 readHome(String prompt) {
         while (true) {
             System.out.print(prompt);
@@ -61,6 +66,7 @@ public class Main {
         }
     }
 
+     // меню  к заданию 1.3 - Сравнимое		
     void menu1() {
         Home1 home1 = readHome("Введите количество этажей для первого дома: ");
         Home1 home2 = readHome("Введите количество этажей для второго дома: ");
@@ -81,6 +87,7 @@ public class Main {
         }
     }
 
+    // меню  к заданию 1.6 - Обобщенный	изменяемый	массив	
     void menu2() {
        MyArray<Line> lines =  new MyArray<>();  
        
@@ -184,14 +191,56 @@ public class Main {
             }
         }
     }
-
         System.out.println("Возврат в главное меню.");
+    }
 
+    // метод принимает список чисел, заполняет его значениями от 1 до 100 
+    @SuppressWarnings("unchecked")
+    public static <T extends Object> void fillList(List<T> list){
+        for (int i = 1; i < 101; i++){
+            list.add((T) Integer.valueOf(i));
+        }
+    }
 
+    // меню  к заданию 2.4 - Заполнение	списка
+    void menu3(){
+        List<Object> list1 = new ArrayList<>();
+        fillList(list1);
+
+        List<Integer> list2 = new ArrayList<>();
+        fillList(list2);
+
+        List<Number> list3 = new ArrayList<>();
+        fillList(list3);
+
+        int choice = 0;
+        while(choice < 4){
+            System.out.println("\nМеню списков:");
+            System.out.println(" 1 - Object\n 2 - Integer\n 3 - Number \n 4 - вернуться в главную менюшку");
+            choice = readIntInRange(1, 4);
+
+            if(choice == 1){
+                for(Object i : list1){
+                    System.out.print(i + " ");
+                }
+            }
+
+            if(choice == 2){
+                for(Object i : list2){
+                    System.out.print(i + " ");
+                }
+            }
+
+            if(choice == 3){
+                for(Object i : list3){
+                    System.out.print(i + " ");
+                }
+            }
+        }
     }
 
     public static void main(String[] args){
         Main app = new Main();
-        app.menu2();
+        app.menu3();
     }
 }
