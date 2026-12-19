@@ -153,13 +153,13 @@ public class Main {
                 System.out.print("Введите индекс (0.." + (lines.size() - 1) + "): ");
                 int index = readIntInRange(0, lines.size() - 1);
 
-                System.out.print("Введите координату x для первой точки: ");
+                System.out.print("Введите координату x для точки №1: ");
                 int x1 = readInt2();
-                System.out.print("Введите координату y для первой точки: ");
+                System.out.print("Введите координату y для точки №1: ");
                 int y1 = readInt2();
-                System.out.print("Введите координату x для второй точки: ");
+                System.out.print("Введите координату x для точки №2: ");
                 int x2 = readInt2();
-                System.out.print("Введите координату y для второй точки: ");
+                System.out.print("Введите координату y для точки №2: ");
                 int y2 = readInt2();
 
                 Point point1 = new Point(x1, y1);
@@ -175,7 +175,7 @@ public class Main {
         else if (choice == 6) {
             // Удалить элемент по индексу
             if (lines.isEmpty()) {
-                System.out.println("Массив пуст — удалять нечего.");
+                System.out.println("Линий нет — удалять нечего.");
             } else {
                 System.out.print("Введите индекс (0.." + (lines.size() - 1) + "): ");
                 int index = readIntInRange(0, lines.size() - 1);
