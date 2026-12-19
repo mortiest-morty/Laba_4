@@ -1,6 +1,7 @@
 import Point.Line;
 import Point.MyArray;
 import Point.Point;
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -219,24 +220,64 @@ public class Main {
             System.out.println(" 1 - Object\n 2 - Integer\n 3 - Number \n 4 - вернуться в главную менюшку");
             choice = readIntInRange(1, 4);
 
-            if(choice == 1){
+            if (choice == 1){
                 for(Object i : list1){
                     System.out.print(i + " ");
                 }
             }
 
-            if(choice == 2){
+            if (choice == 2){
                 for(Object i : list2){
                     System.out.print(i + " ");
                 }
             }
 
-            if(choice == 3){
+            if (choice == 3){
                 for(Object i : list3){
                     System.out.print(i + " ");
                 }
             }
         }
+    }
+
+    // метод принимает список значений типа	T
+    public static <T extends Object> List method(List<T> list){
+        List<Object> res = new ArrayList<>();
+
+        for(Object i : list){
+            if (i instanceof Integer){
+                int x = (Integer) i;
+                if (x < 0){
+                    res.add(x);
+                }
+            }
+        }
+
+        for(Object i : list){
+            if (i instanceof String){
+                String str = (String) i;
+                int cnt = str.length();
+                if (cnt >= 3){
+                    res.add(cnt);
+                }
+            }
+        }
+
+        for (Object i : list) {
+            if (i.getClass() == Array.class){
+                ArrayList<Integer> arr = new ArrayList<>();
+
+                for (int x : arr){
+                    boolean n = true;
+                    if(x > 0){
+                        n = false;
+                    }
+                    break;
+                }
+            }
+        }
+
+        return res;
     }
 
     public static void main(String[] args){
