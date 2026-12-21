@@ -1,16 +1,16 @@
 import Point.Line;
 import Point.MyArray;
 import Point.Point;
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+
 
 public class Main {
    private final Scanner scanner;
 
     public Main() {
-        this.scanner = new Scanner(System.in);
+        this.scanner = new Scanner(System.in, "windows-1251");
     }
 
     int readInt2() {
@@ -240,48 +240,91 @@ public class Main {
         }
     }
 
-    // метод принимает список значений типа	T
-    public static <T extends Object> List method(List<T> list){
-        List<Object> res = new ArrayList<>();
+    interface Function<T, P> {
+        P apply(T value);
+    }
 
-        for(Object i : list){
-            if (i instanceof Integer){
-                int x = (Integer) i;
-                if (x < 0){
-                    res.add(x);
-                }
-            }
+    public static <T, P> List<P> transform(List<T> list, Function<T, P> func) {
+        List<P> res = new ArrayList<>();
+        for (T i : list) {
+            res.add(func.apply(i));
         }
-
-        for(Object i : list){
-            if (i instanceof String){
-                String str = (String) i;
-                int cnt = str.length();
-                if (cnt >= 3){
-                    res.add(cnt);
-                }
-            }
-        }
-
-        for (Object i : list) {
-            if (i.getClass() == Array.class){
-                ArrayList<Integer> arr = new ArrayList<>();
-
-                for (int x : arr){
-                    boolean n = true;
-                    if(x > 0){
-                        n = false;
-                    }
-                    break;
-                }
-            }
-        }
-
         return res;
+    }
+
+    // меню  к заданию 3.1 - Функция
+    void menu4() {
+        int choice = 0;
+
+        while (choice != 4) {
+            System.out.println("\n==== Меню: ====");
+            System.out.println("1 - список строк");
+            System.out.println("2 - список чисел");
+            System.out.println("3 - список массивов");
+            System.out.println("4 - вернуться в меню");
+
+            choice = readIntInRange(1, 4);
+
+            if (choice == 1) {
+                System.out.print("Введите количество строк: ");
+                int n = readInt2();
+
+                List<String> strings = new ArrayList<>();
+                for (int i = 0; i < n; i++) {
+                    System.out.print("Введите строку: " + (i + 1) + ": ");
+                    strings.add(scanner.nextLine());
+                }
+
+                List<Integer> lengths = transform(strings, s -> s.length());
+                System.out.println("Результат: " + lengths);
+
+            } else if (choice == 2) {
+                System.out.print("Введите количество чисел: ");
+                int n = readInt2();
+
+                List<Integer> nums = new ArrayList<>();
+                for (int i = 0; i < n; i++) {
+                    System.out.print("Введите число" + (i + 1) + ": ");
+                    nums.add(readInt2());
+                }
+
+                List<Integer> absNums = transform(nums, x -> Math.abs(x));
+                System.out.println("Результат: " + absNums);
+
+            } else if (choice == 3) {
+                System.out.print("Введите количество массивов: ");
+                int countArrays = readInt2();
+
+                List<int[]> arrays = new ArrayList<>();
+                for (int i = 0; i < countArrays; i++) {
+                    System.out.print("Введите размер массива " + (i + 1) + ": ");
+                    int size = readInt2();
+
+                    int[] arr = new int[size];
+                    for (int j = 0; j < size; j++) {
+                        System.out.print("  arr[" + j + "] = ");
+                        arr[j] = readInt2();
+                    }
+                    arrays.add(arr);
+                }
+
+                List<Integer> maxes = transform(arrays, arr -> {
+                    int max = arr[0];
+                    for (int x : arr) {
+                        if (x > max) max = x;
+                    }
+                    return max;
+                });
+                System.out.println("Результат: " + maxes);
+
+            } else {
+                System.out.println("Возврат в главное меню.");
+            }
+        }
     }
 
     public static void main(String[] args){
         Main app = new Main();
-        app.menu3();
+        app.menu4();
     }
 }
