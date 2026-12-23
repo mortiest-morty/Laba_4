@@ -1,16 +1,24 @@
 import Point.Line;
 import Point.MyArray;
 import Point.Point;
+import java.io.PrintStream;
+import java.nio.charset.Charset;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
+import java.util.Set;
 
 
 public class Main {
    private final Scanner scanner;
 
     public Main() {
-        this.scanner = new Scanner(System.in, "windows-1251");
+        this.scanner = new Scanner(System.in, "CP866");
+        System.setOut(new PrintStream(System.out, true, Charset.forName("CP866")));
     }
 
     int readInt2() {
@@ -271,7 +279,7 @@ public class Main {
 
                 List<String> strings = new ArrayList<>();
                 for (int i = 0; i < n; i++) {
-                    System.out.print("Введите строку: " + (i + 1) + ": ");
+                    System.out.print("Введите строку " + (i + 1) + ": ");
                     strings.add(scanner.nextLine());
                 }
 
@@ -284,7 +292,7 @@ public class Main {
 
                 List<Integer> nums = new ArrayList<>();
                 for (int i = 0; i < n; i++) {
-                    System.out.print("Введите число" + (i + 1) + ": ");
+                    System.out.print("Введите число " + (i + 1) + ": ");
                     nums.add(readInt2());
                 }
 
@@ -323,8 +331,288 @@ public class Main {
         }
     }
 
+    interface Filtr<T>{
+        boolean test(T value);
+    }
+
+    public static <T> List<T> Sorting(List<T> list, Filtr<T> filtr){
+        List<T> res = new ArrayList<>();
+
+        for (T i : list){
+            if (filtr.test(i)) res.add(i);
+        }
+        return res;
+    }
+
+    // меню  к заданию 3.2 - Фильтр
+    void menu5() {
+        int choice = 0;
+
+        while (choice != 4) {
+            System.out.println("\n==== Меню: ====");
+            System.out.println("1 - список строк");
+            System.out.println("2 - список чисел");
+            System.out.println("3 - список массивов");
+            System.out.println("4 - вернуться в меню");
+
+            choice = readIntInRange(1, 4);
+
+            if (choice == 1) {
+                System.out.print("Введите количество строк: ");
+                int n = readInt2();
+
+                List<String> strings = new ArrayList<>();
+                for (int i = 0; i < n; i++) {
+                    System.out.print("Введите строку " + (i + 1) + ": ");
+                    strings.add(scanner.nextLine());
+                }
+
+                List<String> lengths = Sorting(strings, s -> s.length() > 2);
+                System.out.println("Результат: " + lengths);
+
+            } else if (choice == 2) {
+                System.out.print("Введите количество чисел: ");
+                int n = readInt2();
+
+                List<Integer> nums = new ArrayList<>();
+                for (int i = 0; i < n; i++) {
+                    System.out.print("Введите число " + (i + 1) + ": ");
+                    nums.add(readInt2());
+                }
+
+                List<Integer> filtredNums = Sorting(nums, x -> x < 0);
+                System.out.println("Результат: " + filtredNums);
+
+            } else if (choice == 3) {
+                System.out.print("Введите количество массивов: ");
+                int countArrays = readInt2();
+
+                List<int[]> arrays = new ArrayList<>();
+                for (int i = 0; i < countArrays; i++) {
+                    System.out.print("Введите размер массива " + (i + 1) + ": ");
+                    int size = readInt2();
+
+                    int[] arr = new int[size];
+                    for (int j = 0; j < size; j++) {
+                        System.out.print("  arr[" + j + "] = ");
+                        arr[j] = readInt2();
+                    }
+                    arrays.add(arr);
+                }
+
+                List<int[]> negativeArrays = Sorting(arrays, arr -> {
+                    for (int i : arr) {
+                        if (i > 0) {
+                            return false;   
+                        }
+                    }
+                    return true;            
+                });
+                System.out.println("Результат: ");
+                for (int[] arr : negativeArrays) {
+                    System.out.println(Arrays.toString(arr));
+                }
+
+            } else {
+                System.out.println("Возврат в главное меню.");
+            }
+        }
+    }
+
+    interface Reduct<T>{
+        T method(T x, T y);
+    }
+
+    public static <T> T Reduction(List<T> list, T w, Reduct<T> red){
+        if (list == null) {
+            System.out.println("Ошибка, список пуст");
+        }
+
+        T res = w;
+        for (T i : list){
+            res = red.method(i, res);
+        }
+
+        return res;
+    }
+
+    // меню  к заданию 3.3 - Фильтр
+    void menu6() {
+        int choice = 0;
+
+        while (choice != 4) {
+            System.out.println("\n==== Меню: ====");
+            System.out.println("1 - список строк");
+            System.out.println("2 - список чисел");
+            System.out.println("3 - список массивов");
+            System.out.println("4 - вернуться в меню");
+
+            choice = readIntInRange(1, 4);
+
+            if (choice == 1) {
+                System.out.print("Введите количество строк: ");
+                int n = readInt2();
+
+                List<String> strings = new ArrayList<>();
+                for (int i = 0; i < n; i++) {
+                    System.out.print("Введите строку " + (i + 1) + ": ");
+                    strings.add(scanner.nextLine());
+                }
+
+                String lengths = Reduction(strings, "", (a, b) -> a + b);
+                System.out.println("Результат: " + lengths);
+
+            } else if (choice == 2) {
+                System.out.print("Введите количество чисел: ");
+                int n = readInt2();
+
+                List<Integer> nums = new ArrayList<>();
+                for (int i = 0; i < n; i++) {
+                    System.out.print("Введите число " + (i + 1) + ": ");
+                    nums.add(readInt2());
+                }
+
+                Integer filtredNums = Reduction(nums,0, (a, b) -> a + b);
+                System.out.println("Результат: " + filtredNums);
+
+            } else if (choice == 3) {
+                System.out.print("Введите количество списков: ");
+                int countLists = readInt2();
+
+                List<List<Integer>> lists = new ArrayList<>();
+                for (int i = 0; i < countLists; i++) {
+                    System.out.print("Введите размер списка " + (i + 1) + ": ");
+                    int size = readInt2();
+
+                    List<Integer> inner = new ArrayList<>();
+                    for (int j = 0; j < size; j++) {
+                        System.out.print("  элемент[" + j + "] = ");
+                        inner.add(readInt2());
+                    }
+                    lists.add(inner);
+                }
+
+                // Вариант 1: последовательно transform (3.3.1) + reduce (3.3.3)
+                // Сначала превращаем каждый список в его размер, потом суммируем
+                List<Integer> sizes = transform(lists, List::size);
+                Integer total = Reduction(sizes, 0, (a, b) -> a + b);
+                System.out.println("Общее количество элементов: " + total);
+            } else {
+                System.out.println("Возврат в главное меню.");
+            }
+        }
+    }
+    
+    interface Supplier<P> {
+        P get();
+    }
+
+    // Способ положить значение типа T в коллекцию типа P
+    interface Accumulator<P, T> {
+        void accept(P collection, T value);
+    }
+
+    public static <T, P> P collect(List<T> source, Supplier<P> creator, Accumulator<P, T> adder) {
+        P result = creator.get();           // создаём пустую коллекцию
+        for (T item : source) {
+            adder.accept(result, item);     // кладём каждый элемент
+        }
+        return result;                      // возвращаем готовую коллекцию
+    }
+
+    // =================== Меню к заданию 3.4 - Коллекционирование ===================
+    void menu7() {
+        int choice = 0;
+
+        while (choice != 4) {
+            System.out.println("\n==== Меню: Коллекционирование ====");
+            System.out.println("1 - числа -> два подсписка (положительные / отрицательные)");
+            System.out.println("2 - строки -> подсписки по длине");
+            System.out.println("3 - строки -> набор без дубликатов");
+            System.out.println("4 - вернуться в меню");
+
+            choice = readIntInRange(1, 4);
+
+            if (choice == 1) {
+                System.out.print("Введите количество чисел: ");
+                int n = readInt2();
+
+                List<Integer> nums = new ArrayList<>();
+                for (int i = 0; i < n; i++) {
+                    System.out.print("Введите число " + (i + 1) + ": ");
+                    nums.add(readInt2());
+                }
+
+                // P = List<List<Integer>>: два пустых подсписка
+                List<List<Integer>> groups = collect(
+                        nums,
+                        () -> {
+                            List<List<Integer>> lists = new ArrayList<>();
+                            lists.add(new ArrayList<>()); // [0] — положительные
+                            lists.add(new ArrayList<>()); // [1] — отрицательные
+                            return lists;
+                        },
+                        (collection, value) -> {
+                            if (value > 0) {
+                                collection.get(0).add(value);
+                            } else if (value < 0) {
+                                collection.get(1).add(value);
+                            } // ноль можно пропустить или добавить по договорённости
+                        }
+                );
+
+                System.out.println("Положительные: " + groups.get(0));
+                System.out.println("Отрицательные: " + groups.get(1));
+
+            } else if (choice == 2) {
+                System.out.print("Введите количество строк: ");
+                int n = readInt2();
+
+                List<String> strings = new ArrayList<>();
+                for (int i = 0; i < n; i++) {
+                    System.out.print("Введите строку " + (i + 1) + ": ");
+                    strings.add(scanner.nextLine());
+                }
+
+                // P = Map<Integer, List<String>>: ключ — длина строки, значение — подсписок
+                Map<Integer, List<String>> byLength = collect(
+                        strings,
+                        () -> new HashMap<Integer, List<String>>(),
+                        (map, value) -> {
+                            int len = value.length();
+                            map.computeIfAbsent(len, k -> new ArrayList<>()).add(value);
+                        }
+                );
+
+                System.out.println("Подсписки по длине: " + byLength);
+
+            } else if (choice == 3) {
+                System.out.print("Введите количество строк: ");
+                int n = readInt2();
+
+                List<String> strings = new ArrayList<>();
+                for (int i = 0; i < n; i++) {
+                    System.out.print("Введите строку " + (i + 1) + ": ");
+                    strings.add(scanner.nextLine());
+                }
+
+                // P = Set<String>: дубликаты отбрасываются
+                Set<String> unique = collect(
+                        strings,
+                        () -> new HashSet<String>(),
+                        (set, value) -> set.add(value)
+                );
+
+                System.out.println("Уникальные строки: " + unique);
+
+            } else {
+                System.out.println("Возврат в главное меню.");
+            }
+        }
+    }
+
     public static void main(String[] args){
         Main app = new Main();
-        app.menu4();
+        app.menu6();
     }
 }
