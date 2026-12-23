@@ -492,7 +492,7 @@ public class Main {
                     lists.add(inner);
                 }
 
-                // Вариант 1: последовательно transform (3.3.1) + reduce (3.3.3)
+                // последовательно transform (3.3.1) + reduce (3.3.3)
                 // Сначала превращаем каждый список в его размер, потом суммируем
                 List<Integer> sizes = transform(lists, List::size);
                 Integer total = Reduction(sizes, 0, (a, b) -> a + b);
