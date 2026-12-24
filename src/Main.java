@@ -14,7 +14,7 @@ import java.util.Set;
 
 
 public class Main {
-   private final Scanner scanner;
+    private final Scanner scanner;
 
     public Main() {
         this.scanner = new Scanner(System.in, "CP866");
@@ -22,47 +22,47 @@ public class Main {
     }
 
     int readInt2() {
-      while(true) {
-         String input = this.scanner.nextLine().strip();
-         try {
-            return Integer.parseInt(input);
-         } catch (NumberFormatException var3) {
-            System.out.println("Ошибка! Введите целое число!");
+        while (true) {
+            String input = this.scanner.nextLine().strip();
+            try {
+                return Integer.parseInt(input);
+            } catch (NumberFormatException var3) {
+                System.out.println("Ошибка! Введите целое число!");
+                System.out.print("Введите цифру: ");
+            }
+        }
+    }
+
+    int readInt() {
+        while (true) {
             System.out.print("Введите цифру: ");
-         }
-       }
-    }
-
-   int readInt() {
-      while(true) {
-         System.out.print("Введите цифру: ");
-         if (this.scanner.hasNextInt()) {
-            int value = this.scanner.nextInt();
+            if (this.scanner.hasNextInt()) {
+                int value = this.scanner.nextInt();
+                this.scanner.nextLine();
+                return value;
+            }
+            System.out.println("Ошибка! Это не число.");
             this.scanner.nextLine();
-            return value;
-         }
-         System.out.println("Ошибка! Это не число.");
-         this.scanner.nextLine();
-      }
+        }
     }
 
-   int readIntInRange(int min, int max) {
-      while(true) {
-         int x = this.readInt();
-         if (x >= min && x <= max) {
-            return x;
-         }
-         System.out.println("Ошибка! Требуется число от " + min + " до " + max);
-      }
-   }
-
-    public interface Comparable<T>{
-        int compare(T o);
-    } 
+    int readIntInRange(int min, int max) {
+        while (true) {
+            int x = this.readInt();
+            if (x >= min && x <= max) {
+                return x;
+            }
+            System.out.println("Ошибка! Требуется число от " + min + " до " + max);
+        }
+    }
 
 // =================== Меню и методы задач ===================
 
-    // метод читает корректное (>0) число этажей и создаёт Home1 
+    public interface Comparable<T> {
+        int compare(T o);
+    }
+
+    // метод читает корректное (>0) число этажей и создаёт Home1
     Home1 readHome(String prompt) {
         while (true) {
             System.out.print(prompt);
@@ -70,12 +70,12 @@ public class Main {
             if (floor <= 0) {
                 System.out.println("Ошибка! Количество этажей должно быть положительным.");
                 continue;                       // идём на новый круг
-        }
-        return new Home1(floor);            // сюда попадёт только floor > 0
+            }
+            return new Home1(floor);            // сюда попадёт только floor > 0
         }
     }
 
-     // меню  к заданию 1.3 - Сравнимое		
+    // меню к заданию 1.3 - Сравнимое
     void menu1() {
         Home1 home1 = readHome("Введите количество этажей для первого дома: ");
         Home1 home2 = readHome("Введите количество этажей для второго дома: ");
@@ -96,123 +96,114 @@ public class Main {
         }
     }
 
-    // меню  к заданию 1.6 - Обобщенный	изменяемый	массив	
+    // меню к заданию 1.6 - Обобщенный изменяемый массив
     void menu2() {
-       MyArray<Line> lines =  new MyArray<>();  
-       
-       int choice = 1;
+        MyArray<Line> lines = new MyArray<>();
 
-       while(choice < 7){
-        System.out.println("\n==== Меню ====");
-        System.out.println("1 - создать линию");
-        System.out.println("2 - вывести все линии");
-        System.out.println("3 - узнать количество линий");
-        System.out.println("4 - получить элемент по индексу");
-        System.out.println("5 - заменить элемент по индексу");
-        System.out.println("6 - удалить элемент по индексу");
-        System.out.println("7 - вернуться в меню");
+        int choice = 0;
 
-        choice = readIntInRange(1, 7);
+        while (choice != 7) {
+            System.out.println("\n==== Меню ====");
+            System.out.println("1 - создать линию");
+            System.out.println("2 - вывести все линии");
+            System.out.println("3 - узнать количество линий");
+            System.out.println("4 - получить элемент по индексу");
+            System.out.println("5 - заменить элемент по индексу");
+            System.out.println("6 - удалить элемент по индексу");
+            System.out.println("7 - вернуться в меню");
 
-        if (choice == 1) {
-            // Создать линию и сразу добавить в массив
-            System.out.print("Введите координату x для первой точки: ");
-            int x1 = readInt2();
-            System.out.print("Введите координату y для первой точки: ");
-            int y1 = readInt2();
-            System.out.print("Введите координату x для второй точки: ");
-            int x2 = readInt2();
-            System.out.print("Введите координату y для второй точки: ");
-            int y2 = readInt2();
+            choice = readIntInRange(1, 7);
 
-            Point point1 = new Point(x1, y1);
-            Point point2 = new Point(x2, y2);
-
-            Line line = new Line(point1, point2);
-            lines.add(line);
-            System.out.println("Линия создана и добавлена: " + line);
-        }
-
-        else if (choice == 2) {
-            // Вывести все линии
-            if (lines.isEmpty()) {
-                System.out.println("Массив пуст.");
-            } else {
-                System.out.println("Все линии:");
-                for (int i = 0; i < lines.size(); i++) {
-                    System.out.println(i + ": " + lines.get(i));
-                }
-            }
-        }
-
-        else if (choice == 3) {
-            // Количество линий
-            System.out.println("Количество линий: " + lines.size());
-        }
-
-        else if (choice == 4) {
-            // Получить элемент по индексу
-            if (lines.isEmpty()) {
-                System.out.println("Массив пуст — элементов нет.");
-            } else {
-                System.out.print("Введите индекс (0.." + (lines.size() - 1) + "): ");
-                int index = readIntInRange(0, lines.size() - 1);
-                System.out.println("Элемент по индексу " + index + ": " + lines.get(index));
-            }
-        }
-
-        else if (choice == 5) {
-            // Заменить элемент по индексу
-            if (lines.isEmpty()) {
-                System.out.println("Массив пуст — заменять нечего.");
-            } else {
-                System.out.print("Введите индекс (0.." + (lines.size() - 1) + "): ");
-                int index = readIntInRange(0, lines.size() - 1);
-
-                System.out.print("Введите координату x для точки №1: ");
+            if (choice == 1) {
+                // Создать линию и сразу добавить в массив
+                System.out.print("Введите координату x для первой точки: ");
                 int x1 = readInt2();
-                System.out.print("Введите координату y для точки №1: ");
+                System.out.print("Введите координату y для первой точки: ");
                 int y1 = readInt2();
-                System.out.print("Введите координату x для точки №2: ");
+                System.out.print("Введите координату x для второй точки: ");
                 int x2 = readInt2();
-                System.out.print("Введите координату y для точки №2: ");
+                System.out.print("Введите координату y для второй точки: ");
                 int y2 = readInt2();
 
                 Point point1 = new Point(x1, y1);
                 Point point2 = new Point(x2, y2);
 
                 Line line = new Line(point1, point2);
-                lines.set(index, line);
+                lines.add(line);
+                System.out.println("Линия создана и добавлена: " + line);
+            } else if (choice == 2) {
+                // Вывести все линии
+                if (lines.isEmpty()) {
+                    System.out.println("Массив пуст.");
+                } else {
+                    System.out.println("Все линии:");
+                    for (int i = 0; i < lines.size(); i++) {
+                        System.out.println(i + ": " + lines.get(i));
+                    }
+                }
+            } else if (choice == 3) {
+                // Количество линий
+                System.out.println("Количество линий: " + lines.size());
+            } else if (choice == 4) {
+                // Получить элемент по индексу
+                if (lines.isEmpty()) {
+                    System.out.println("Массив пуст — элементов нет.");
+                } else {
+                    System.out.print("Введите индекс (0.." + (lines.size() - 1) + "): ");
+                    int index = readIntInRange(0, lines.size() - 1);
+                    System.out.println("Элемент по индексу " + index + ": " + lines.get(index));
+                }
+            } else if (choice == 5) {
+                // Заменить элемент по индексу
+                if (lines.isEmpty()) {
+                    System.out.println("Массив пуст — заменять нечего.");
+                } else {
+                    System.out.print("Введите индекс (0.." + (lines.size() - 1) + "): ");
+                    int index = readIntInRange(0, lines.size() - 1);
 
-                System.out.println("Элемент по индексу " + index + " заменён.");
-            }
-        }
+                    System.out.print("Введите координату x для точки №1: ");
+                    int x1 = readInt2();
+                    System.out.print("Введите координату y для точки №1: ");
+                    int y1 = readInt2();
+                    System.out.print("Введите координату x для точки №2: ");
+                    int x2 = readInt2();
+                    System.out.print("Введите координату y для точки №2: ");
+                    int y2 = readInt2();
 
-        else if (choice == 6) {
-            // Удалить элемент по индексу
-            if (lines.isEmpty()) {
-                System.out.println("Линий нет — удалять нечего.");
+                    Point point1 = new Point(x1, y1);
+                    Point point2 = new Point(x2, y2);
+
+                    Line line = new Line(point1, point2);
+                    lines.set(index, line);
+
+                    System.out.println("Элемент по индексу " + index + " заменён.");
+                }
+            } else if (choice == 6) {
+                // Удалить элемент по индексу
+                if (lines.isEmpty()) {
+                    System.out.println("Линий нет — удалять нечего.");
+                } else {
+                    System.out.print("Введите индекс (0.." + (lines.size() - 1) + "): ");
+                    int index = readIntInRange(0, lines.size() - 1);
+                    Line removed = lines.remove(index);
+                    System.out.println("Удалена линия: " + removed);
+                }
             } else {
-                System.out.print("Введите индекс (0.." + (lines.size() - 1) + "): ");
-                int index = readIntInRange(0, lines.size() - 1);
-                Line removed = lines.remove(index);
-                System.out.println("Удалена линия: " + removed);
+                System.out.println("Возврат в главное меню.");
             }
         }
     }
-        System.out.println("Возврат в главное меню.");
-    }
 
-    // метод принимает список чисел, заполняет его значениями от 1 до 100 
+    // метод принимает список чисел, заполняет его значениями от 1 до 100
     @SuppressWarnings("unchecked")
-    public static <T extends Object> void fillList(List<T> list){
-        for (int i = 1; i < 101; i++){
+    public static <T extends Object> void fillList(List<T> list) {
+        for (int i = 1; i < 101; i++) {
             list.add((T) Integer.valueOf(i));
         }
     }
 
-    // меню  к заданию 2.4 - Заполнение	списка
-    void menu3(){
+    // меню к заданию 2.4 - Заполнение списка
+    void menu3() {
         List<Object> list1 = new ArrayList<>();
         fillList(list1);
 
@@ -223,27 +214,28 @@ public class Main {
         fillList(list3);
 
         int choice = 0;
-        while(choice < 4){
+        while (choice != 4) {
             System.out.println("\nМеню списков:");
-            System.out.println(" 1 - Object\n 2 - Integer\n 3 - Number \n 4 - вернуться в главную менюшку");
+            System.out.println(" 1 - Object\n 2 - Integer\n 3 - Number \n 4 - вернуться в главное меню");
             choice = readIntInRange(1, 4);
 
-            if (choice == 1){
-                for(Object i : list1){
+            if (choice == 1) {
+                for (Object i : list1) {
                     System.out.print(i + " ");
                 }
-            }
-
-            if (choice == 2){
-                for(Object i : list2){
+                System.out.println();
+            } else if (choice == 2) {
+                for (Object i : list2) {
                     System.out.print(i + " ");
                 }
-            }
-
-            if (choice == 3){
-                for(Object i : list3){
+                System.out.println();
+            } else if (choice == 3) {
+                for (Object i : list3) {
                     System.out.print(i + " ");
                 }
+                System.out.println();
+            } else {
+                System.out.println("Возврат в главное меню.");
             }
         }
     }
@@ -260,7 +252,7 @@ public class Main {
         return res;
     }
 
-    // меню  к заданию 3.1 - Функция
+    // меню к заданию 3.1 - Функция
     void menu4() {
         int choice = 0;
 
@@ -331,20 +323,20 @@ public class Main {
         }
     }
 
-    interface Filtr<T>{
+    interface Filtr<T> {
         boolean test(T value);
     }
 
-    public static <T> List<T> Sorting(List<T> list, Filtr<T> filtr){
+    public static <T> List<T> Sorting(List<T> list, Filtr<T> filtr) {
         List<T> res = new ArrayList<>();
 
-        for (T i : list){
+        for (T i : list) {
             if (filtr.test(i)) res.add(i);
         }
         return res;
     }
 
-    // меню  к заданию 3.2 - Фильтр
+    // меню к заданию 3.2 - Фильтр
     void menu5() {
         int choice = 0;
 
@@ -403,10 +395,10 @@ public class Main {
                 List<int[]> negativeArrays = Sorting(arrays, arr -> {
                     for (int i : arr) {
                         if (i > 0) {
-                            return false;   
+                            return false;
                         }
                     }
-                    return true;            
+                    return true;
                 });
                 System.out.println("Результат: ");
                 for (int[] arr : negativeArrays) {
@@ -419,24 +411,24 @@ public class Main {
         }
     }
 
-    interface Reduct<T>{
+    interface Reduct<T> {
         T method(T x, T y);
     }
 
-    public static <T> T Reduction(List<T> list, T w, Reduct<T> red){
+    public static <T> T Reduction(List<T> list, T w, Reduct<T> red) {
         if (list == null) {
             System.out.println("Ошибка, список пуст");
         }
 
         T res = w;
-        for (T i : list){
+        for (T i : list) {
             res = red.method(i, res);
         }
 
         return res;
     }
 
-    // меню  к заданию 3.3 - Фильтр
+    // меню к заданию 3.3 - Сокращение
     void menu6() {
         int choice = 0;
 
@@ -472,7 +464,7 @@ public class Main {
                     nums.add(readInt2());
                 }
 
-                Integer filtredNums = Reduction(nums,0, (a, b) -> a + b);
+                Integer filtredNums = Reduction(nums, 0, (a, b) -> a + b);
                 System.out.println("Результат: " + filtredNums);
 
             } else if (choice == 3) {
@@ -502,7 +494,7 @@ public class Main {
             }
         }
     }
-    
+
     interface Supplier<P> {
         P get();
     }
@@ -611,8 +603,46 @@ public class Main {
         }
     }
 
-    public static void main(String[] args){
+    // =================== ОБЩЕЕ МЕНЮ ===================
+    void mainMenu() {
+        int choice = 0;
+
+        while (choice != 8) {
+            System.out.println("\n========== ГЛАВНОЕ МЕНЮ ==========");
+            System.out.println("1 - Задание 1.3 (Сравнимое)");
+            System.out.println("2 - Задание 1.6 (Обобщённый массив)");
+            System.out.println("3 - Задание 2.4 (Заполнение списка)");
+            System.out.println("4 - Задание 3.1 (Функция)");
+            System.out.println("5 - Задание 3.2 (Фильтр)");
+            System.out.println("6 - Задание 3.3 (Сокращение)");
+            System.out.println("7 - Задание 3.4 (Коллекционирование)");
+            System.out.println("8 - Выход");
+            System.out.print("Выберите пункт: ");
+
+            choice = readIntInRange(1, 8);
+
+            if (choice == 1) {
+                menu1();
+            } else if (choice == 2) {
+                menu2();
+            } else if (choice == 3) {
+                menu3();
+            } else if (choice == 4) {
+                menu4();
+            } else if (choice == 5) {
+                menu5();
+            } else if (choice == 6) {
+                menu6();
+            } else if (choice == 7) {
+                menu7();
+            } else {
+                System.out.println("Выход из программы. До свидания!");
+            }
+        }
+    }
+
+    public static void main(String[] args) {
         Main app = new Main();
-        app.menu6();
+        app.mainMenu();
     }
 }

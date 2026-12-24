@@ -3,7 +3,7 @@ package Point;
 import java.util.Arrays;
 
 public class MyArray<T> {
-    private Object[] data;   
+    private Object[] data;  
     private int size;        
 
     public MyArray() {
@@ -33,7 +33,7 @@ public class MyArray<T> {
             throw new IndexOutOfBoundsException(
                     "Индекс " + index + " вне диапазона [0, " + size + ")");
         }
-        return (T) data[index];   // приведение безопасно: туда клали только T
+        return (T) data[index];   
     }
 
     // Заменить элемент по индексу
@@ -57,7 +57,7 @@ public class MyArray<T> {
         if (moved > 0) {
             System.arraycopy(data, index + 1, data, index, moved);
         }
-        data[--size] = null;   // чтобы GC мог освободить объект
+        data[--size] = null;   
         return removed;
     }
 
