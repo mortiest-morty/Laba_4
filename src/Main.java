@@ -636,7 +636,7 @@ public class Main {
             } else if (choice == 7) {
                 menu7();
             } else {
-                System.out.println("Выход из программы. До свидания!");
+                System.out.println("bye~");
             }
         }
     }
